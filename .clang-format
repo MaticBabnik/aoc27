@@ -1,0 +1,25 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+IndentWidth: 4
+ColumnLimit: 144
+PointerAlignment: Right
+AccessModifierOffset: -4
+
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLambdasOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Empty
+
+AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBinaryOperators: NonAssignment
+BreakConstructorInitializers: BeforeComma
+AlignAfterOpenBracket: BlockIndent  # closing paren on its own line when args wrap
+Cpp11BracedListStyle: true
+InsertBraces: false
+SpaceBeforeCpp11BracedList: false
+
+IncludeBlocks: Regroup
+SortIncludes: CaseSensitive

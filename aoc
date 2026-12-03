@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+
+# writing bash is beneath me... thx claude
+
+set -eo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+
+usage() {
+    cat >&2 <<'EOF'
+usage: aoc init                  configure build and build-release (ninja)
+       aoc build                 rebuild debug
+       aoc buildrel              rebuild release
+       aoc run [-r] [-t] [day]   run one or all days (-r release, -t test input)
+       aoc bench [-w] [-n runs]  release times of all days, best of 5 runs (-w: write to README)
+       aoc clean                 remove build outputs (keeps cmake config)
+EOF
+    exit 1
+}
+
+quiet() { local out; out=$("$@" 2>&1) || { echo "$out" >&2; exit 1; }; }
+
+configure() { quiet cmake -S . -B "$1" -G Ninja -DCMAKE_BUILD_TYPE="$2"; } # dir type
+
+build() { configure "$1" "$2"; quiet cmake --build "$1"; } # dir type
+
+# table [md]: tsv "dayN<TAB>p1<TAB>p2<TAB>total" (ns) on stdin -> aligned text, or markdown if md
+table() {
+    awk -F'\t' -v md="$1" '
+        function t(n) {
+            return n < 1e3 ? sprintf("%dns", n) : n < 1e6 ? sprintf("%.3fµs", n / 1e3) \
+                 : n < 1e9 ? sprintf("%.3fms", n / 1e6) : sprintf("%.3fs", n / 1e9)
+        }
+        function row(a, b, c, d) {
+            if (md) printf "| %s | %s | %s | %s |\n", a, b, c, d
+            else    printf "%-6s %12s %12s %12s\n", a, b, c, d
+        }
+        BEGIN { row(md ? "day" : "", "p1", "p2", "total"); if (md) print "|---|--:|--:|--:|" }
+        { row($1, t($2), t($3), t($4)); s1 += $2; s2 += $3; s += $4 }
+        END { row(md ? "**total**" : "total", t(s1), t(s2), md ? "**" t(s) "**" : t(s)) }'
+}
+
+days() { ls src | sed -n 's/^day\([0-9]\+\)\.cc$/\1/p' | sort -n; }
+
+dir=build type=Debug sfx= day=
+case $1 in
+init)     configure build Debug; configure build-release Release ;;
+build)    build build Debug ;;
+buildrel) build build-release Release ;;
+run)
+    shift
+    while getopts rt o; do
+        case $o in r) dir=build-release type=Release ;; t) sfx=t ;; *) usage ;; esac
+    done
+    shift $((OPTIND - 1))
+    day=${1#day}
+    build $dir $type
+    for d in ${day:-$(days)}; do
+        [[ -z $day ]] && echo "== day$d"
+        $dir/day$d < inputs/i$d$sfx
+    done
+    ;;
+bench)
+    shift
+    runs=5 write=
+    while getopts wn: o; do
+        case $o in w) write=1 ;; n) runs=$OPTARG ;; *) usage ;; esac
+    done
+    build build-release Release
+    tsv=$(for d in $(days); do
+        best=
+        for ((i = 0; i < runs; i++)); do # keep the run with the lowest total
+            cur=$(AOC_MACHINE_TIME=1 build-release/day$d < inputs/i$d 2>&1 > /dev/null)
+            if [[ -z $best ]] || ((${cur##*$'\t'} < ${best##*$'\t'})); then best=$cur; fi
+        done
+        printf 'day%s\t%s\n' $d "$best"
+    done)
+    table <<< "$tsv" >&2
+    if [[ $write ]]; then
+        cxx=$(sed -n 's/^CMAKE_CXX_COMPILER:[A-Z]*=//p' build-release/CMakeCache.txt)
+        cpu=$(sed -n 's/^model name\s*: //p' /proc/cpuinfo | head -1 | sed -E \
+            's/\((R|TM)\)//g; s/ CPU @.*//; s/ [0-9]+-Core Processor//; s/ Processor//; s/^(AMD|Intel|[0-9]+th Gen Intel) //')
+        md="$(table md <<< "$tsv")
+
+<sub>host: \`$(hostname)\` | cpu: \`$cpu\` | compiler: \`$("$cxx" --version | head -1)\` | date: \`$(date -Iseconds)\` | runs: best of $runs</sub>"
+        grep -q '<!-- bench -->' README.md || printf '\n## Times\n\n<!-- bench -->\n<!-- /bench -->\n' >> README.md
+        MD=$md awk '
+            /<!-- \/bench -->/ { print ENVIRON["MD"]; skip = 0 }
+            !skip { print }
+            /<!-- bench -->/ { skip = 1 }' README.md > README.md.tmp
+        mv README.md.tmp README.md
+    fi
+    ;;
+clean)
+    for d in build build-release; do
+        if [[ -f $d/build.ninja ]]; then cmake --build $d --target clean > /dev/null; fi
+    done
+    ;;
+*) usage ;;
+esac
