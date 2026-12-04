@@ -7,10 +7,11 @@ mid C++ solutions yay!
 <!-- bench -->
 | day | p1 | p2 | total |
 |---|--:|--:|--:|
-| day1 | 222.311µs | 30ns | 222.341µs |
-| day2 | 12.050µs | 90ns | 12.140µs |
-| day3 | 219.780µs | 2.531ms | 2.750ms |
-| **total** | 454.141µs | 2.531ms | **2.985ms** |
+| day1 | 401.144µs | 18ns | 401.162µs |
+| day2 | 19.620µs | 251ns | 19.871µs |
+| day3 | 592.709µs | 6.025ms | 6.617ms |
+| day4 | 1.138ms | 2.990ms | 4.128ms |
+| **total** | 2.151ms | 9.015ms | **11.166ms** |
 
-<sub>host: `melchior.catgirls.si` | cpu: `Ryzen 7 3700X` | compiler: `c++ (GCC) 16.2.1 20260810` | date: `2026-12-03T17:54:51+01:00` | runs: best of 5</sub>
+<sub>host: `maticb-workstation-popos.eba.users` | cpu: `Core i9-12900` | compiler: `g++ (GCC) 16.2.0` | date: `2026-12-04T09:32:26+01:00` | runs: best of 5</sub>
 <!-- /bench -->
