@@ -1,17 +1,12 @@
 #include "aoc.hh"
+#include "types.hh"
 
 #include <algorithm>
-#include <cstddef>
-#include <cstdint>
 #include <iostream>
 #include <mdspan>
 #include <print>
 #include <string>
 #include <vector>
-
-using usize = std::size_t;
-using u32 = uint32_t;
-using i32 = int32_t;
 
 // fucking C++ specializes std::vector<bool> lmao
 enum Cell : uint8_t { Empty = 0, Tree = 1 };

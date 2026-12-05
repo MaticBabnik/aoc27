@@ -1,15 +1,10 @@
 #include "aoc.hh"
+#include "types.hh"
 
-#include <cstddef>
-#include <cstdint>
 #include <iostream>
 #include <print>
 #include <string>
 #include <vector>
-
-using usize = std::size_t;
-using u32 = uint32_t;
-using i32 = int32_t;
 
 u32 barcode(const std::string &barcode) {
     auto data = barcode.data();

@@ -23,3 +23,11 @@ SpaceBeforeCpp11BracedList: false
 
 IncludeBlocks: Regroup
 SortIncludes: CaseSensitive
+
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: true
+  AlignCaseColons: false
+  
