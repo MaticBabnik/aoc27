@@ -2,6 +2,10 @@
 
 mid C++ solutions yay!
 
+## Extras
+
+- a stupidly fast (~20x faster than my normal solution) day 3 part 1 solve with AVX512 (`./extras/d3p1-simd.cc`)
+
 ## Times
 
 <!-- bench -->
