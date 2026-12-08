@@ -11,14 +11,15 @@ mid C++ solutions yay!
 <!-- bench -->
 | day | p1 | p2 | total |
 |---|--:|--:|--:|
-| day1 | 215.580µs | 30ns | 215.610µs |
-| day2 | 10.660µs | 80ns | 10.740µs |
-| day3 | 224.220µs | 2.515ms | 2.739ms |
-| day4 | 498.841µs | 1.799ms | 2.298ms |
-| day5 | 11.840µs | 315.900µs | 327.740µs |
-| day6 | 1.501ms | 1.397ms | 2.898ms |
-| day7 | 2.446ms | 1.350µs | 2.447ms |
-| **total** | 4.908ms | 6.029ms | **10.937ms** |
+| day1 | 217.600µs | 30ns | 217.630µs |
+| day2 | 10.700µs | 80ns | 10.780µs |
+| day3 | 217.291µs | 2.585ms | 2.802ms |
+| day4 | 523.161µs | 1.674ms | 2.198ms |
+| day5 | 12.660µs | 314.540µs | 327.200µs |
+| day6 | 1.494ms | 1.429ms | 2.923ms |
+| day7 | 2.314ms | 1.590µs | 2.316ms |
+| day8 | 6.470µs | 890ns | 7.360µs |
+| **total** | 4.796ms | 6.005ms | **10.801ms** |
 
-<sub>host: `melchior.catgirls.si` | cpu: `Ryzen 7 3700X` | compiler: `c++ (GCC) 16.2.1 20260810` | date: `2026-12-07T14:04:15+01:00` | runs: best of 5</sub>
+<sub>host: `melchior.catgirls.si` | cpu: `Ryzen 7 3700X` | compiler: `c++ (GCC) 16.2.1 20260810` | date: `2026-12-08T17:46:52+01:00` | runs: best of 5</sub>
 <!-- /bench -->
