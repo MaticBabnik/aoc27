@@ -12,13 +12,16 @@
 #include <utility>
 #include <vector>
 
-constexpr u32 _CU = 2;
-constexpr u32 _CR = 4;
-constexpr u32 _CD = 8;
-constexpr u32 _CL = 16;
-constexpr u32 ALL = _CU | _CR | _CD | _CL;
+// type used for bitfields & enums 
+using bf = u8;
 
-enum class Block : u32 {
+constexpr bf _CU = 2;
+constexpr bf _CR = 4;
+constexpr bf _CD = 8;
+constexpr bf _CL = 16;
+constexpr bf ALL = _CU | _CR | _CD | _CL;
+
+enum class Block : bf {
     NONE = 0,
     UNKNOWN = 1,
 
@@ -37,7 +40,7 @@ enum class Block : u32 {
     RU = _CR | _CU,
 };
 
-u32 tou(Block b) {
+constexpr bf tou(Block b) {
     return std::to_underlying(b);
 }
 
@@ -110,8 +113,8 @@ struct State {
     u32 full = 0;              // number of filled cells
     bool partTwo = false;      // are we solving p2?
     std::vector<Block> blocks; // board state
-    std::vector<u32> on;       // which directions are 100%
-    std::vector<u32> banned;   // which directions are banned
+    std::vector<bf> on;        // which directions are 100%
+    std::vector<bf> banned;    // which directions are banned
     std::vector<u32> partner;  // cell idx of the other end of the trace
     std::vector<u32> todo;     // cell idx to check
     std::vector<u8> queued;    // is the cell already in todo
@@ -184,7 +187,7 @@ struct State {
     bool check(u32 cellIdx) {
         if (blocks[cellIdx] == Block::NONE) return true;
 
-        u32 cellOn = on[cellIdx];
+        bf cellOn = on[cellIdx];
 
         if (partTwo && cellDegree(cellIdx) == 1) {
             for (Block d : DIRS) {
@@ -193,7 +196,7 @@ struct State {
             }
         }
 
-        u32 avail = ~banned[cellIdx] & ALL;
+        bf avail = ~banned[cellIdx] & ALL;
         if (std::popcount(avail) < 2) return false;
 
         if (std::popcount(cellOn) == 2) {
@@ -324,7 +327,7 @@ struct State {
         u32 bestScore = ~0u;
 
         for (u32 i = 0; i < blocks.size(); i++) {
-            u32 unknown = ~banned[i] & ~on[i] & ALL;
+            bf unknown = ~banned[i] & ~on[i] & ALL;
             if (!unknown) continue;
 
             u32 score = std::popcount(unknown) + (cellDegree(i) == 1 ? 0 : 4);
